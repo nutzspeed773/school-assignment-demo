@@ -16,23 +16,22 @@
       color: #172033;
       background: #f2f5fb;
     }
-    main { width: 100%; max-width: 440px; }
+    main { width: 100%; max-width: 480px; }
     .card {
       background: white;
-      padding: 24px;
-      border-radius: 18px;
+      padding: 22px;
+      border-radius: 16px;
       box-shadow: 0 8px 28px #17203315;
     }
-    h1 { margin: 0 0 8px; font-size: 25px; }
+    h1 { font-size: 24px; }
     .muted { color: #5c667a; line-height: 1.5; }
-    label { display: block; margin: 22px 0 8px; font-weight: 600; }
+    label { display: block; margin: 18px 0 8px; font-weight: 600; }
     input {
       width: 100%;
       padding: 13px;
       border: 1px solid #cbd2de;
       border-radius: 10px;
       font: inherit;
-      font-size: 16px;
     }
     button {
       width: 100%;
@@ -44,10 +43,26 @@
       background: #2457d6;
       font: inherit;
       font-weight: 700;
-      font-size: 16px;
     }
+    .tag, .status {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 13px;
+    }
+    .tag { color: #174ea6; background: #e8f0ff; }
+    .status { color: #795300; background: #fff1d6; }
+    .status.done { color: #176b36; background: #e5f6eb; }
+    .task {
+      margin-top: 12px;
+      padding: 14px;
+      border: 1px solid #e3e8f0;
+      border-radius: 12px;
+    }
+    .task h2 { margin: 0 0 8px; font-size: 17px; }
+    .task p { margin: 6px 0; }
     .notice {
-      margin-top: 18px;
+      margin-top: 16px;
       padding: 12px;
       border-radius: 10px;
       background: #fff6df;
@@ -55,80 +70,50 @@
       font-size: 14px;
       line-height: 1.5;
     }
-    #message { color: #a12622; min-height: 22px; }
-    .tag {
-      display: inline-block;
-      padding: 5px 10px;
-      border-radius: 20px;
-      color: #174ea6;
-      background: #e8f0ff;
-      font-size: 13px;
-    }
-    .task {
-  border: 1px solid #e3e8f0;
-  border-radius: 12px;
-  padding: 14px;
-  margin-top: 12px;
-}
-.task h2 { margin: 0 0 8px; font-size: 17px; }
-.task p { margin: 6px 0; }
-.status {
-  display: inline-block;
-  padding: 4px 9px;
-  border-radius: 20px;
-  background: #fff1d6;
-  color: #795300;
-  font-size: 13px;
-}
-.status.done {
-  background: #e5f6eb;
-  color: #176b36;
-}
+    #message { color: #a12622; min-height: 20px; }
   </style>
 </head>
 <body>
-  <section class="card" id="login">
-  <span class="tag">ต้นแบบทดลอง</span>
-  <h1 style="margin-top:16px">เข้าสู่ระบบส่งงาน</h1>
-  <p class="muted">ใช้รหัสทดลองเพื่อดูรายการงาน</p>
-
-  <form id="loginForm">
-    <label for="studentId">รหัสทดลอง</label>
-    <input id="studentId" type="text" placeholder="DEMO-001"
-           autocomplete="off" required>
-    <p id="message" aria-live="polite"></p>
-    <button type="submit">เข้าสู่ระบบ</button>
-  </form>
-
-  <p class="notice">ใช้ข้อมูลสมมติเท่านั้น หน้านี้ยังไม่ยืนยันตัวตนจริง</p>
-</section>
   <main>
+    <section class="card" id="login">
+      <span class="tag">ต้นแบบทดลอง</span>
+      <h1>เข้าสู่ระบบส่งงาน</h1>
+      <p class="muted">ใช้รหัสทดลองเพื่อดูรายการงาน</p>
+      <form id="loginForm">
+        <label for="studentId">รหัสทดลอง</label>
+        <input id="studentId" type="text" placeholder="DEMO-001" required>
+        <p id="message" aria-live="polite"></p>
+        <button type="submit">เข้าสู่ระบบ</button>
+      </form>
+      <p class="notice">อย่าใส่รหัสหรือข้อมูลจริงของนักเรียน หน้านี้เป็นเพียงตัวอย่าง</p>
+    </section>
+
     <section class="card" id="assignments" hidden>
-  <span class="tag">บัญชีทดลอง · ม.2/1</span>
-  <h1 style="margin-top:16px">งานของฉัน</h1>
-  <p class="muted">รายการงานตัวอย่างสำหรับทดลองใช้งาน</p>
+      <span class="tag">บัญชีทดลอง · ม.2/1</span>
+      <h1>งานของฉัน</h1>
+      <p class="muted">รายการงานตัวอย่าง</p>
 
-  <article class="task">
-    <h2>คณิตศาสตร์ — แบบฝึกหัดเรื่องเศษส่วน</h2>
-    <p class="muted">กำหนดส่ง: 15 กันยายน 2569</p>
-    <span class="status">ยังไม่ส่ง</span>
-  </article>
+      <article class="task">
+        <h2>คณิตศาสตร์ — แบบฝึกหัดเรื่องเศษส่วน</h2>
+        <p class="muted">กำหนดส่ง: 15 กันยายน 2569</p>
+        <span class="status">ยังไม่ส่ง</span>
+      </article>
 
-  <article class="task">
-    <h2>วิทยาศาสตร์ — สรุปเรื่องระบบสุริยะ</h2>
-    <p class="muted">กำหนดส่ง: 18 กันยายน 2569</p>
-    <span class="status">ยังไม่ส่ง</span>
-  </article>
+      <article class="task">
+        <h2>วิทยาศาสตร์ — สรุปเรื่องระบบสุริยะ</h2>
+        <p class="muted">กำหนดส่ง: 18 กันยายน 2569</p>
+        <span class="status">ยังไม่ส่ง</span>
+      </article>
 
-  <article class="task">
-    <h2>ภาษาไทย — อ่านจับใจความ</h2>
-    <p class="muted">กำหนดส่ง: 10 กันยายน 2569</p>
-    <span class="status done">ส่งแล้ว · ตัวอย่าง</span>
-  </article>
+      <article class="task">
+        <h2>ภาษาไทย — อ่านจับใจความ</h2>
+        <p class="muted">กำหนดส่ง: 10 กันยายน 2569</p>
+        <span class="status done">ส่งแล้ว · ตัวอย่าง</span>
+      </article>
 
-  <p class="notice">งานและสถานะทั้งหมดเป็นข้อมูลสมมติ ยังไม่มีการส่งหรือบันทึกงานจริง</p>
-  <button type="button" id="logout">ออกจากหน้าทดลอง</button>
-</section>
+      <p class="notice">ข้อมูลทั้งหมดเป็นข้อมูลสมมติ ระบบยังไม่บันทึกหรือรับงานจริง</p>
+      <button type="button" id="logout">ออกจากระบบทดลอง</button>
+    </section>
   </main>
 
   <script>
@@ -137,21 +122,21 @@
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      const enteredId = document.getElementById("studentId").value.trim();
+      const id = document.getElementById("studentId").value.trim();
 
-      if (enteredId !== "DEMO-001") {
-        message.textContent = "รหัสไม่ถูกต้อง ลองใช้ DEMO-001";
+      if (id !== "DEMO-001") {
+        message.textContent = "รหัสทดลองไม่ถูกต้อง";
         return;
       }
 
       document.getElementById("login").hidden = true;
       document.getElementById("assignments").hidden = false;
-      document.getElementById("studentId").value = "";
     });
 
     document.getElementById("logout").addEventListener("click", function () {
       document.getElementById("assignments").hidden = true;
       document.getElementById("login").hidden = false;
+      document.getElementById("studentId").value = "";
       message.textContent = "";
     });
   </script>

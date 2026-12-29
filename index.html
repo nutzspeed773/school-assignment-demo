@@ -6,71 +6,139 @@
   <title>ระบบส่งงาน — ต้นแบบ</title>
   <style>
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      padding: 24px 16px;
+      padding: 28px 16px;
       min-height: 100vh;
-      display: grid;
-      place-items: center;
       font-family: -apple-system, BlinkMacSystemFont, sans-serif;
-      color: #172033;
-      background: #f2f5fb;
+      color: #20243a;
+      background: linear-gradient(145deg, #eef2ff, #f8f5ff 55%, #f3f7ff);
     }
-    main { width: 100%; max-width: 480px; }
+
+    main { width: 100%; max-width: 620px; margin: 0 auto; }
+
     .card {
-      background: white;
-      padding: 22px;
-      border-radius: 16px;
-      box-shadow: 0 8px 28px #17203315;
+      padding: 24px;
+      border: 1px solid #e7e8f3;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 10px 32px #24234a12;
     }
-    h1 { font-size: 24px; }
-    .muted { color: #5c667a; line-height: 1.5; }
-    label { display: block; margin: 18px 0 8px; font-weight: 600; }
+
+    h1 { margin: 14px 0 8px; font-size: 25px; }
+    h2 { margin: 0; font-size: 17px; }
+    .muted { color: #697087; line-height: 1.5; }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 11px;
+      border-radius: 20px;
+      color: #5541a5;
+      background: #f0edff;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    label { display: block; margin: 20px 0 8px; font-weight: 600; }
+
     input {
       width: 100%;
       padding: 13px;
-      border: 1px solid #cbd2de;
+      border: 1px solid #d6d8e5;
       border-radius: 10px;
       font: inherit;
     }
-    button {
+
+    button { font: inherit; cursor: pointer; }
+
+    .primary-button {
       width: 100%;
       margin-top: 14px;
       padding: 13px;
       border: 0;
       border-radius: 10px;
-      color: white;
-      background: #2457d6;
-      font: inherit;
+      color: #fff;
+      background: #5b4acb;
       font-weight: 700;
     }
-    .tag, .status {
-      display: inline-block;
-      padding: 5px 10px;
-      border-radius: 20px;
-      font-size: 13px;
+
+    .primary-button:hover { background: #4938b4; }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 18px 0;
     }
-    .tag { color: #174ea6; background: #e8f0ff; }
-    .status { color: #795300; background: #fff1d6; }
-    .status.done { color: #176b36; background: #e5f6eb; }
+
+    .filter-button {
+      padding: 8px 12px;
+      border: 1px solid #dedfee;
+      border-radius: 20px;
+      color: #535970;
+      background: #fff;
+    }
+
+    .filter-button.active {
+      border-color: #5b4acb;
+      color: #fff;
+      background: #5b4acb;
+    }
+
     .task {
       margin-top: 12px;
-      padding: 14px;
-      border: 1px solid #e3e8f0;
-      border-radius: 12px;
+      padding: 16px;
+      border: 1px solid #e8e9f1;
+      border-radius: 14px;
     }
-    .task h2 { margin: 0 0 8px; font-size: 17px; }
-    .task p { margin: 6px 0; }
+
+    .task-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .subject {
+      margin-bottom: 7px;
+      color: #5b4acb;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .status {
+      flex: 0 0 auto;
+      padding: 5px 9px;
+      border-radius: 20px;
+      color: #795300;
+      background: #fff2d8;
+      font-size: 12px;
+    }
+
+    .status.done {
+      color: #176b3a;
+      background: #e6f6ec;
+    }
+
+    .task .muted { margin: 8px 0 0; font-size: 14px; }
+
     .notice {
-      margin-top: 16px;
+      margin-top: 18px;
       padding: 12px;
       border-radius: 10px;
-      background: #fff6df;
       color: #674c00;
+      background: #fff6df;
       font-size: 14px;
       line-height: 1.5;
     }
-    #message { color: #a12622; min-height: 20px; }
+
+    #message { min-height: 20px; color: #a12622; }
+
+    @media (max-width: 420px) {
+      .card { padding: 19px; }
+      .task-top { flex-direction: column; }
+    }
   </style>
 </head>
 <body>
@@ -79,63 +147,123 @@
       <span class="tag">ต้นแบบทดลอง</span>
       <h1>เข้าสู่ระบบส่งงาน</h1>
       <p class="muted">ใช้รหัสทดลองเพื่อดูรายการงาน</p>
+
       <form id="loginForm">
         <label for="studentId">รหัสทดลอง</label>
         <input id="studentId" type="text" placeholder="DEMO-001" required>
         <p id="message" aria-live="polite"></p>
-        <button type="submit">เข้าสู่ระบบ</button>
+        <button class="primary-button" type="submit">เข้าสู่ระบบ</button>
       </form>
-      <p class="notice">อย่าใส่รหัสหรือข้อมูลจริงของนักเรียน หน้านี้เป็นเพียงตัวอย่าง</p>
+
+      <p class="notice">ใช้ข้อมูลสมมติเท่านั้น หน้านี้ยังไม่ใช่ระบบยืนยันตัวตนจริง</p>
     </section>
 
     <section class="card" id="assignments" hidden>
       <span class="tag">บัญชีทดลอง · ม.2/1</span>
       <h1>งานของฉัน</h1>
-      <p class="muted">รายการงานตัวอย่าง</p>
+      <p class="muted">เลือกดูงานตามสถานะได้เลย</p>
 
-      <article class="task">
-        <h2>คณิตศาสตร์ — แบบฝึกหัดเรื่องเศษส่วน</h2>
-        <p class="muted">กำหนดส่ง: 15 กันยายน 2569</p>
-        <span class="status">ยังไม่ส่ง</span>
-      </article>
+      <div class="filters" aria-label="ตัวกรองสถานะงาน">
+        <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">ทั้งหมด</button>
+        <button class="filter-button" type="button" data-filter="pending" aria-pressed="false">ยังไม่ส่ง</button>
+        <button class="filter-button" type="button" data-filter="done" aria-pressed="false">ส่งแล้ว</button>
+      </div>
 
-      <article class="task">
-        <h2>วิทยาศาสตร์ — สรุปเรื่องระบบสุริยะ</h2>
-        <p class="muted">กำหนดส่ง: 18 กันยายน 2569</p>
-        <span class="status">ยังไม่ส่ง</span>
-      </article>
+      <div id="taskList"></div>
 
-      <article class="task">
-        <h2>ภาษาไทย — อ่านจับใจความ</h2>
-        <p class="muted">กำหนดส่ง: 10 กันยายน 2569</p>
-        <span class="status done">ส่งแล้ว · ตัวอย่าง</span>
-      </article>
-
-      <p class="notice">ข้อมูลทั้งหมดเป็นข้อมูลสมมติ ระบบยังไม่บันทึกหรือรับงานจริง</p>
-      <button type="button" id="logout">ออกจากระบบทดลอง</button>
+      <p class="notice">รายการงานและสถานะเป็นข้อมูลสมมติ ระบบยังไม่บันทึกหรือรับงานจริง</p>
+      <button class="primary-button" type="button" id="logout">ออกจากระบบทดลอง</button>
     </section>
   </main>
 
   <script>
-    const form = document.getElementById("loginForm");
+    const tasks = [
+      {
+        subject: "คณิตศาสตร์",
+        title: "แบบฝึกหัดเรื่องเศษส่วน",
+        due: "15 กันยายน 2569",
+        status: "pending"
+      },
+      {
+        subject: "วิทยาศาสตร์",
+        title: "สรุปเรื่องระบบสุริยะ",
+        due: "18 กันยายน 2569",
+        status: "pending"
+      },
+      {
+        subject: "ภาษาไทย",
+        title: "อ่านจับใจความ",
+        due: "10 กันยายน 2569",
+        status: "done"
+      },
+      {
+        subject: "ภาษาอังกฤษ",
+        title: "คำศัพท์ประจำบท",
+        due: "22 กันยายน 2569",
+        status: "done"
+      }
+    ];
+
+    const loginSection = document.getElementById("login");
+    const assignmentSection = document.getElementById("assignments");
+    const taskList = document.getElementById("taskList");
     const message = document.getElementById("message");
+    const filterButtons = document.querySelectorAll(".filter-button");
 
-    form.addEventListener("submit", function (event) {
+    function showTasks(filter) {
+      const visibleTasks = filter === "all"
+        ? tasks
+        : tasks.filter(task => task.status === filter);
+
+      taskList.innerHTML = visibleTasks.map(task => {
+        const isDone = task.status === "done";
+        const statusText = isDone ? "ส่งแล้ว · ตัวอย่าง" : "ยังไม่ส่ง";
+
+        return `
+          <article class="task">
+            <div class="task-top">
+              <div>
+                <div class="subject">${task.subject}</div>
+                <h2>${task.title}</h2>
+              </div>
+              <span class="status ${isDone ? "done" : ""}">${statusText}</span>
+            </div>
+            <p class="muted">กำหนดส่ง: ${task.due}</p>
+          </article>
+        `;
+      }).join("");
+
+      filterButtons.forEach(button => {
+        const selected = button.dataset.filter === filter;
+        button.classList.toggle("active", selected);
+        button.setAttribute("aria-pressed", String(selected));
+      });
+    }
+
+    document.getElementById("loginForm").addEventListener("submit", function (event) {
       event.preventDefault();
-      const id = document.getElementById("studentId").value.trim();
+      const enteredId = document.getElementById("studentId").value.trim();
 
-      if (id !== "DEMO-001") {
-        message.textContent = "รหัสทดลองไม่ถูกต้อง";
+      if (enteredId !== "DEMO-001") {
+        message.textContent = "รหัสทดลองไม่ถูกต้อง ลองใช้ DEMO-001";
         return;
       }
 
-      document.getElementById("login").hidden = true;
-      document.getElementById("assignments").hidden = false;
+      message.textContent = "";
+      loginSection.hidden = true;
+      assignmentSection.hidden = false;
+      showTasks("all");
+    });
+
+    filterButtons.forEach(button => {
+      button.addEventListener("click", function () {
+        showTasks(button.dataset.filter);
+      });
     });
 
     document.getElementById("logout").addEventListener("click", function () {
-      document.getElementById("assignments").hidden = true;
-      document.getElementById("login").hidden = false;
+      assignmentSection.hidden = true;
+      loginSection.hidden = false;
       document.getElementById("studentId").value = "";
       message.textContent = "";
     });

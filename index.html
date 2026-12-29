@@ -63,8 +63,6 @@
       font-weight: 700;
     }
 
-    .primary-button:hover { background: #4938b4; }
-
     .filters {
       display: flex;
       flex-wrap: wrap;
@@ -72,7 +70,7 @@
       margin: 18px 0;
     }
 
-    .filter-button {
+    .filter-button, .details-button {
       padding: 8px 12px;
       border: 1px solid #dedfee;
       border-radius: 20px;
@@ -85,6 +83,29 @@
       color: #fff;
       background: #5b4acb;
     }
+
+    .counts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 9px;
+      margin: 16px 0;
+    }
+
+    .count-box {
+      padding: 12px 8px;
+      border-radius: 12px;
+      background: #f5f4fc;
+      text-align: center;
+    }
+
+    .count-number {
+      display: block;
+      color: #5140b5;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .count-label { color: #697087; font-size: 12px; }
 
     .task {
       margin-top: 12px;
@@ -121,8 +142,24 @@
       background: #e6f6ec;
     }
 
-    .task .muted { margin: 8px 0 0; font-size: 14px; }
+    .task .muted { margin: 8px 0; font-size: 14px; }
 
+    .details-button {
+      margin-top: 8px;
+      color: #5140b5;
+      border-color: #dcd7fa;
+    }
+
+    .details {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #f7f6fd;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    .details p { margin: 4px 0; }
     .notice {
       margin-top: 18px;
       padding: 12px;
@@ -134,6 +171,7 @@
     }
 
     #message { min-height: 20px; color: #a12622; }
+    #emptyMessage { color: #697087; text-align: center; }
 
     @media (max-width: 420px) {
       .card { padding: 19px; }
@@ -161,7 +199,25 @@
     <section class="card" id="assignments" hidden>
       <span class="tag">บัญชีทดลอง · ม.2/1</span>
       <h1>งานของฉัน</h1>
-      <p class="muted">เลือกดูงานตามสถานะได้เลย</p>
+      <p class="muted">ค้นหา กรองสถานะ และดูรายละเอียดงานได้</p>
+
+      <label for="searchInput">ค้นหางาน</label>
+      <input id="searchInput" type="search" placeholder="พิมพ์ชื่อวิชา หรืองานที่ต้องการค้นหา">
+
+      <div class="counts" aria-label="จำนวนงาน">
+        <div class="count-box">
+          <span class="count-number" id="totalCount">0</span>
+          <span class="count-label">งานทั้งหมด</span>
+        </div>
+        <div class="count-box">
+          <span class="count-number" id="pendingCount">0</span>
+          <span class="count-label">ยังไม่ส่ง</span>
+        </div>
+        <div class="count-box">
+          <span class="count-number" id="doneCount">0</span>
+          <span class="count-label">ส่งแล้ว</span>
+        </div>
+      </div>
 
       <div class="filters" aria-label="ตัวกรองสถานะงาน">
         <button class="filter-button active" type="button" data-filter="all" aria-pressed="true">ทั้งหมด</button>
@@ -170,6 +226,7 @@
       </div>
 
       <div id="taskList"></div>
+      <p id="emptyMessage" hidden>ไม่พบงานที่ตรงกับคำค้นหา</p>
 
       <p class="notice">รายการงานและสถานะเป็นข้อมูลสมมติ ระบบยังไม่บันทึกหรือรับงานจริง</p>
       <button class="primary-button" type="button" id="logout">ออกจากระบบทดลอง</button>
@@ -179,41 +236,70 @@
   <script>
     const tasks = [
       {
+        id: 1,
         subject: "คณิตศาสตร์",
         title: "แบบฝึกหัดเรื่องเศษส่วน",
         due: "15 กันยายน 2569",
-        status: "pending"
+        status: "pending",
+        description: "ทำแบบฝึกหัดข้อ 1–10 ลงในสมุด",
+        submission: "นำสมุดมาส่งในห้องเรียน"
       },
       {
+        id: 2,
         subject: "วิทยาศาสตร์",
         title: "สรุปเรื่องระบบสุริยะ",
         due: "18 กันยายน 2569",
-        status: "pending"
+        status: "pending",
+        description: "สรุปเนื้อหาเรื่องดาวเคราะห์อย่างน้อย 5 บรรทัด",
+        submission: "เขียนลงกระดาษหรือสมุด"
       },
       {
+        id: 3,
         subject: "ภาษาไทย",
         title: "อ่านจับใจความ",
         due: "10 กันยายน 2569",
-        status: "done"
+        status: "done",
+        description: "อ่านบทความและตอบคำถามท้ายเรื่อง",
+        submission: "ส่งในห้องเรียนแล้ว (ข้อมูลตัวอย่าง)"
       },
       {
+        id: 4,
         subject: "ภาษาอังกฤษ",
         title: "คำศัพท์ประจำบท",
         due: "22 กันยายน 2569",
-        status: "done"
+        status: "done",
+        description: "คัดคำศัพท์พร้อมคำแปล 10 คำ",
+        submission: "ส่งในห้องเรียนแล้ว (ข้อมูลตัวอย่าง)"
       }
     ];
+
+    let currentFilter = "all";
 
     const loginSection = document.getElementById("login");
     const assignmentSection = document.getElementById("assignments");
     const taskList = document.getElementById("taskList");
     const message = document.getElementById("message");
+    const searchInput = document.getElementById("searchInput");
     const filterButtons = document.querySelectorAll(".filter-button");
 
-    function showTasks(filter) {
-      const visibleTasks = filter === "all"
-        ? tasks
-        : tasks.filter(task => task.status === filter);
+    function updateCounts() {
+      document.getElementById("totalCount").textContent = tasks.length;
+      document.getElementById("pendingCount").textContent =
+        tasks.filter(task => task.status === "pending").length;
+      document.getElementById("doneCount").textContent =
+        tasks.filter(task => task.status === "done").length;
+    }
+
+    function showTasks() {
+      const query = searchInput.value.trim().toLowerCase();
+
+      const visibleTasks = tasks.filter(task => {
+        const matchesFilter =
+          currentFilter === "all" || task.status === currentFilter;
+        const searchableText = (task.subject + " " + task.title).toLowerCase();
+        const matchesSearch = searchableText.includes(query);
+        return matchesFilter && matchesSearch;
+      });
 
       taskList.innerHTML = visibleTasks.map(task => {
         const isDone = task.status === "done";
@@ -229,12 +315,22 @@
               <span class="status ${isDone ? "done" : ""}">${statusText}</span>
             </div>
             <p class="muted">กำหนดส่ง: ${task.due}</p>
+            <button class="details-button" type="button"
+                    data-details="${task.id}" aria-expanded="false">
+              ดูรายละเอียด
+            </button>
+            <div class="details" id="details-${task.id}" hidden>
+              <p><strong>รายละเอียด:</strong> ${task.description}</p>
+              <p><strong>วิธีส่ง:</strong> ${task.submission}</p>
+            </div>
           </article>
         `;
       }).join("");
 
+      document.getElementById("emptyMessage").hidden = visibleTasks.length > 0;
+
       filterButtons.forEach(button => {
-        const selected = button.dataset.filter === filter;
+        const selected = button.dataset.filter === currentFilter;
         button.classList.toggle("active", selected);
         button.setAttribute("aria-pressed", String(selected));
       });
@@ -242,6 +338,7 @@
 
     document.getElementById("loginForm").addEventListener("submit", function (event) {
       event.preventDefault();
+
       const enteredId = document.getElementById("studentId").value.trim();
 
       if (enteredId !== "001") {
@@ -252,19 +349,37 @@
       message.textContent = "";
       loginSection.hidden = true;
       assignmentSection.hidden = false;
-      showTasks("all");
+      updateCounts();
+      showTasks();
     });
 
     filterButtons.forEach(button => {
       button.addEventListener("click", function () {
-        showTasks(button.dataset.filter);
+        currentFilter = button.dataset.filter;
+        showTasks();
       });
+    });
+
+    searchInput.addEventListener("input", showTasks);
+
+    taskList.addEventListener("click", function (event) {
+      const button = event.target.closest("[data-details]");
+      if (!button) return;
+
+      const details = document.getElementById("details-" + button.dataset.details);
+      const isOpening = details.hidden;
+
+      details.hidden = !isOpening;
+      button.setAttribute("aria-expanded", String(isOpening));
+      button.textContent = isOpening ? "ซ่อนรายละเอียด" : "ดูรายละเอียด";
     });
 
     document.getElementById("logout").addEventListener("click", function () {
       assignmentSection.hidden = true;
       loginSection.hidden = false;
       document.getElementById("studentId").value = "";
+      searchInput.value = "";
+      currentFilter = "all";
       message.textContent = "";
     });
   </script>

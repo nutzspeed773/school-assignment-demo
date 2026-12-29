@@ -150,7 +150,7 @@
 
       <form id="loginForm">
         <label for="studentId">รหัสทดลอง</label>
-        <input id="studentId" type="text" placeholder="DEMO-001" required>
+        <input id="studentId" type="text" placeholder="001" required>
         <p id="message" aria-live="polite"></p>
         <button class="primary-button" type="submit">เข้าสู่ระบบ</button>
       </form>
@@ -244,8 +244,8 @@
       event.preventDefault();
       const enteredId = document.getElementById("studentId").value.trim();
 
-      if (enteredId !== "DEMO-001") {
-        message.textContent = "รหัสทดลองไม่ถูกต้อง ลองใช้ DEMO-001";
+      if (enteredId !== "001") {
+        message.textContent = "รหัสทดลองไม่ถูกต้อง ลองใช้ 001";
         return;
       }
 

@@ -64,28 +64,56 @@
       background: #e8f0ff;
       font-size: 13px;
     }
+    .task {
+  border: 1px solid #e3e8f0;
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 12px;
+}
+.task h2 { margin: 0 0 8px; font-size: 17px; }
+.task p { margin: 6px 0; }
+.status {
+  display: inline-block;
+  padding: 4px 9px;
+  border-radius: 20px;
+  background: #fff1d6;
+  color: #795300;
+  font-size: 13px;
+}
+.status.done {
+  background: #e5f6eb;
+  color: #176b36;
+}
   </style>
 </head>
 <body>
   <main>
-    <section class="card" id="login">
-      <span class="tag">ต้นแบบทดลอง</span>
-      <h1 style="margin-top:16px">เข้าสู่ระบบส่งงาน</h1>
-      <p class="muted">กรอกรหัสทดลองเพื่อดูหน้ารายการงาน</p>
+    <section class="card" id="assignments" hidden>
+  <span class="tag">บัญชีทดลอง · ม.2/1</span>
+  <h1 style="margin-top:16px">งานของฉัน</h1>
+  <p class="muted">รายการงานตัวอย่างสำหรับทดลองใช้งาน</p>
 
-      <form id="loginForm">
-        <label for="studentId">รหัสนักเรียนทดลอง</label>
-        <input id="studentId" type="text" placeholder="ลองใช้ DEMO-001"
-               autocomplete="off" required>
-        <p id="message" aria-live="polite"></p>
-        <button type="submit">เข้าสู่ระบบ</button>
-      </form>
+  <article class="task">
+    <h2>คณิตศาสตร์ — แบบฝึกหัดเรื่องเศษส่วน</h2>
+    <p class="muted">กำหนดส่ง: 15 กันยายน 2569</p>
+    <span class="status">ยังไม่ส่ง</span>
+  </article>
 
-      <div class="notice">
-        หน้านี้เป็นเพียงต้นแบบ รหัสทดลองไม่ใช่ระบบยืนยันตัวตนจริง
-        ห้ามกรอกรหัสประจำตัวหรือข้อมูลจริงของนักเรียน
-      </div>
-    </section>
+  <article class="task">
+    <h2>วิทยาศาสตร์ — สรุปเรื่องระบบสุริยะ</h2>
+    <p class="muted">กำหนดส่ง: 18 กันยายน 2569</p>
+    <span class="status">ยังไม่ส่ง</span>
+  </article>
+
+  <article class="task">
+    <h2>ภาษาไทย — อ่านจับใจความ</h2>
+    <p class="muted">กำหนดส่ง: 10 กันยายน 2569</p>
+    <span class="status done">ส่งแล้ว · ตัวอย่าง</span>
+  </article>
+
+  <p class="notice">งานและสถานะทั้งหมดเป็นข้อมูลสมมติ ยังไม่มีการส่งหรือบันทึกงานจริง</p>
+  <button type="button" id="logout">ออกจากหน้าทดลอง</button>
+</section>
 
     <section class="card" id="assignments" hidden>
       <span class="tag">บัญชีทดลอง · ม.2/1</span>

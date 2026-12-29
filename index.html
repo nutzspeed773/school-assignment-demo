@@ -87,6 +87,21 @@
   </style>
 </head>
 <body>
+  <section class="card" id="login">
+  <span class="tag">ต้นแบบทดลอง</span>
+  <h1 style="margin-top:16px">เข้าสู่ระบบส่งงาน</h1>
+  <p class="muted">ใช้รหัสทดลองเพื่อดูรายการงาน</p>
+
+  <form id="loginForm">
+    <label for="studentId">รหัสทดลอง</label>
+    <input id="studentId" type="text" placeholder="DEMO-001"
+           autocomplete="off" required>
+    <p id="message" aria-live="polite"></p>
+    <button type="submit">เข้าสู่ระบบ</button>
+  </form>
+
+  <p class="notice">ใช้ข้อมูลสมมติเท่านั้น หน้านี้ยังไม่ยืนยันตัวตนจริง</p>
+</section>
   <main>
     <section class="card" id="assignments" hidden>
   <span class="tag">บัญชีทดลอง · ม.2/1</span>

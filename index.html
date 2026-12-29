@@ -3,83 +3,123 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ระบบส่งงาน — ตัวอย่าง</title>
+  <title>ระบบส่งงาน — ต้นแบบ</title>
   <style>
+    * { box-sizing: border-box; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
       margin: 0;
       padding: 24px 16px;
-      background: #f3f6fa;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
       color: #172033;
+      background: #f2f5fb;
     }
-    main { max-width: 600px; margin: auto; }
-    h1 { font-size: 25px; margin-bottom: 6px; }
-    .note { color: #5c667a; font-size: 14px; }
+    main { width: 100%; max-width: 440px; }
     .card {
       background: white;
-      border-radius: 14px;
-      padding: 18px;
-      margin-top: 20px;
-      box-shadow: 0 3px 14px #17203312;
+      padding: 24px;
+      border-radius: 18px;
+      box-shadow: 0 8px 28px #17203315;
     }
-    .tag {
-      display: inline-block;
-      background: #e8f0ff;
-      color: #174ea6;
-      padding: 5px 10px;
-      border-radius: 20px;
-      font-size: 13px;
-    }
-    label { display: block; margin: 16px 0 8px; font-weight: 600; }
-    textarea {
-      box-sizing: border-box;
+    h1 { margin: 0 0 8px; font-size: 25px; }
+    .muted { color: #5c667a; line-height: 1.5; }
+    label { display: block; margin: 22px 0 8px; font-weight: 600; }
+    input {
       width: 100%;
-      min-height: 110px;
-      padding: 12px;
+      padding: 13px;
       border: 1px solid #cbd2de;
-      border-radius: 9px;
+      border-radius: 10px;
       font: inherit;
+      font-size: 16px;
     }
     button {
       width: 100%;
-      margin-top: 12px;
+      margin-top: 14px;
       padding: 13px;
       border: 0;
-      border-radius: 9px;
-      background: #2457d6;
+      border-radius: 10px;
       color: white;
+      background: #2457d6;
+      font: inherit;
+      font-weight: 700;
       font-size: 16px;
-      font-weight: 600;
     }
-    #status { margin-top: 14px; font-weight: 600; }
+    .notice {
+      margin-top: 18px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #fff6df;
+      color: #674c00;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    #message { color: #a12622; min-height: 22px; }
+    .tag {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 20px;
+      color: #174ea6;
+      background: #e8f0ff;
+      font-size: 13px;
+    }
   </style>
 </head>
 <body>
   <main>
-    <h1>ระบบส่งงาน</h1>
-    <p class="note">ต้นแบบสำหรับทดลอง — ห้ามกรอกข้อมูลจริงของนักเรียน</p>
+    <section class="card" id="login">
+      <span class="tag">ต้นแบบทดลอง</span>
+      <h1 style="margin-top:16px">เข้าสู่ระบบส่งงาน</h1>
+      <p class="muted">กรอกรหัสทดลองเพื่อดูหน้ารายการงาน</p>
 
-    <section class="card">
-      <span class="tag">ตัวอย่าง · ม.2/1</span>
-      <h2>งานตัวอย่าง: สรุปบทเรียน</h2>
-      <p>เขียนสรุปเนื้อหาที่เรียน ความยาวประมาณ 5–7 บรรทัด</p>
-      <p><strong>กำหนดส่ง:</strong> 30 มิถุนายน 2569</p>
+      <form id="loginForm">
+        <label for="studentId">รหัสนักเรียนทดลอง</label>
+        <input id="studentId" type="text" placeholder="ลองใช้ DEMO-001"
+               autocomplete="off" required>
+        <p id="message" aria-live="polite"></p>
+        <button type="submit">เข้าสู่ระบบ</button>
+      </form>
 
-      <label for="answer">คำตอบทดลอง</label>
-      <textarea id="answer" placeholder="พิมพ์ข้อความสมมติสำหรับทดลอง"></textarea>
-      <button onclick="submitDemo()">ทดลองกดส่งงาน</button>
-      <p id="status" aria-live="polite">สถานะ: ยังไม่ส่ง</p>
+      <div class="notice">
+        หน้านี้เป็นเพียงต้นแบบ รหัสทดลองไม่ใช่ระบบยืนยันตัวตนจริง
+        ห้ามกรอกรหัสประจำตัวหรือข้อมูลจริงของนักเรียน
+      </div>
+    </section>
+
+    <section class="card" id="assignments" hidden>
+      <span class="tag">บัญชีทดลอง · ม.2/1</span>
+      <h1 style="margin-top:16px">งานของฉัน</h1>
+      <p><strong>งานตัวอย่าง:</strong> สรุปบทเรียน</p>
+      <p class="muted">กำหนดส่ง: 30 มิถุนายน 2569</p>
+      <p class="notice">นี่เป็นข้อมูลสมมติ ระบบยังไม่รับหรือบันทึกการส่งงาน</p>
+      <button type="button" id="logout">ออกจากหน้าทดลอง</button>
     </section>
   </main>
 
   <script>
-    function submitDemo() {
-      const answer = document.getElementById("answer").value.trim();
-      const status = document.getElementById("status");
-      status.textContent = answer
-        ? "สถานะ: ทดลองส่งแล้ว (ข้อมูลอยู่บนหน้านี้เท่านั้น)"
-        : "กรุณาพิมพ์ข้อความสมมติก่อนทดลอง";
-    }
+    const form = document.getElementById("loginForm");
+    const message = document.getElementById("message");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const enteredId = document.getElementById("studentId").value.trim();
+
+      if (enteredId !== "DEMO-001") {
+        message.textContent = "รหัสไม่ถูกต้อง ลองใช้ DEMO-001";
+        return;
+      }
+
+      document.getElementById("login").hidden = true;
+      document.getElementById("assignments").hidden = false;
+      document.getElementById("studentId").value = "";
+    });
+
+    document.getElementById("logout").addEventListener("click", function () {
+      document.getElementById("assignments").hidden = true;
+      document.getElementById("login").hidden = false;
+      message.textContent = "";
+    });
   </script>
 </body>
 </html>
